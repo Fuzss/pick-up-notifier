@@ -6,7 +6,7 @@ import fuzs.pickupnotifier.common.config.ClientConfig;
 import fuzs.pickupnotifier.common.config.CombineEntries;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -55,7 +55,7 @@ public final class ExperienceDisplayEntry extends DisplayEntry<Component> {
         int textureX = textureOffset % 4 * 16;
         int textureY = textureOffset / 4 * 16;
         int textureColor = getExperienceOrbColor(this.tickCount / 2.0F, ARGB.as8BitChannel(alpha));
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 EXPERIENCE_ORB_LOCATION,
                 posX,
                 posY,

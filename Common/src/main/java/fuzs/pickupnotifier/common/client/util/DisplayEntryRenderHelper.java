@@ -5,7 +5,7 @@ import fuzs.pickupnotifier.common.PickUpNotifier;
 import fuzs.pickupnotifier.common.config.ClientConfig;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -80,13 +80,13 @@ public class DisplayEntryRenderHelper {
         int y0 = y - 3 - 9;
         int paddedWidth = width + 3 + 3 + 18;
         int paddedHeight = height + 3 + 3 + 18;
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 BACKGROUND_SPRITE,
                 x0,
                 y0,
                 paddedWidth,
                 paddedHeight,
                 color);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, FRAME_SPRITE, x0, y0, paddedWidth, paddedHeight, color);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, FRAME_SPRITE, x0, y0, paddedWidth, paddedHeight, color);
     }
 }

@@ -11,7 +11,6 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Rarity;
 import org.jetbrains.annotations.MustBeInvokedByOverriders;
 
@@ -104,7 +103,7 @@ public abstract class DisplayEntry<T> {
 
     public final float getRelativeRemainingTicks(float partialTick) {
         float moveTime = PickUpNotifier.CONFIG.get(ClientConfig.class).behavior.getMoveTime();
-        return Mth.clamp((this.remainingTicks - partialTick) / moveTime, 0.0F, 1.0F);
+        return Math.clamp((this.remainingTicks - partialTick) / moveTime, 0.0F, 1.0F);
     }
 
     public abstract DisplayEntry<?> mergeWith(DisplayEntry<?> otherDisplayEntry);
@@ -141,7 +140,7 @@ public abstract class DisplayEntry<T> {
     private void renderBg(GuiGraphicsExtractor guiGraphics, Font font, int posX, int posY, float alpha) {
         switch (PickUpNotifier.CONFIG.get(ClientConfig.class).display.entryBackground) {
             case CHAT -> {
-                int backgroundOpacity = ARGB.color(ARGB.as8BitChannel(Mth.clamp(
+                int backgroundOpacity = ARGB.color(ARGB.as8BitChannel(Math.clamp(
                         Minecraft.getInstance().options.textBackgroundOpacity().get().floatValue() * alpha,
                         0.0F,
                         1.0F)), 0);

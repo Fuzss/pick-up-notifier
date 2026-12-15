@@ -3,7 +3,7 @@ package fuzs.pickupnotifier.common.client;
 import fuzs.pickupnotifier.common.PickUpNotifier;
 import fuzs.pickupnotifier.common.client.handler.DrawEntriesHandler;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.entity.player.ClientPlayerCopyCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.entity.player.ClientPlayerNetworkEvents;
@@ -22,8 +22,8 @@ public class PickUpNotifierClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.registerGuiLayer(GuiLayersContext.STATUS_EFFECTS,
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.registerHudLayer(HudLayersContext.STATUS_EFFECTS,
                 PickUpNotifier.id("pick_up_entries"),
                 DrawEntriesHandler.INSTANCE::renderPickUpEntries);
     }

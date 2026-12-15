@@ -5,7 +5,6 @@ import fuzs.pickupnotifier.common.client.gui.entry.DisplayEntry;
 import fuzs.pickupnotifier.common.config.ClientConfig;
 import fuzs.puzzleslib.common.api.client.gui.v2.AnchorPoint;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +13,6 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
-import net.minecraft.util.Mth;
 import org.apache.commons.lang3.mutable.MutableInt;
 
 import java.util.ArrayList;
@@ -63,13 +61,13 @@ public class DrawEntriesHandler {
         }
     }
 
-    public void renderPickUpEntries(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void renderPickUpEntries(GuiGraphicsExtractor guiGraphics) {
         if (this.collector.isEmpty()) {
             return;
         }
 
         Font font = Minecraft.getInstance().font;
-        float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+        float partialTick = guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         float scale = PickUpNotifier.CONFIG.get(ClientConfig.class).display.getDisplayScale();
         int screenWidth = (int) (guiGraphics.guiWidth() / scale);
         int screenHeight = (int) (guiGraphics.guiHeight() / scale);
@@ -137,7 +135,7 @@ public class DrawEntriesHandler {
         ScreenRectangle screenRectangle = getScreenRectangleIntersection(originalRectangle, elementRectangle);
         int elementArea = elementRectangle.width() * elementRectangle.height();
         int intersectionArea = screenRectangle.width() * screenRectangle.height();
-        return Mth.clamp(intersectionArea / (float) elementArea, 0.0F, 1.0F);
+        return Math.clamp(intersectionArea / (float) elementArea, 0.0F, 1.0F);
     }
 
     private static ScreenRectangle getScreenRectangleIntersection(ScreenRectangle originalRectangle, ScreenRectangle elementRectangle) {

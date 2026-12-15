@@ -28,6 +28,6 @@ abstract class ClientPacketListenerMixin extends ClientCommonPacketListenerImpl 
                     target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/PacketProcessor;)V",
                     shift = At.Shift.AFTER))
     public void handleTakeItemEntity(ClientboundTakeItemEntityPacket packet, CallbackInfo callback) {
-        AddEntriesHandler.onEntityPickup(this.level, packet.getItemId(), packet.getPlayerId(), packet.getAmount());
+        AddEntriesHandler.onEntityPickup(this.level, packet.itemId(), packet.playerId(), packet.amount());
     }
 }
